@@ -44,6 +44,7 @@ async def main():
         rejected = [r for r in responses if r.status_code == 422]
         print(f"Sent Simultaneous Requests : 10 x 100.00 EGP")
         print(f"Succeeded (201 Created)    : {len(ok)}  | Rejected (422): {len(rejected)}")
+        assert len(ok) == 1 and len(rejected) == 9
         print(f"Result                     : AI BLOCKED the double-spend (SELECT FOR UPDATE worked)")
 
         # === [2] SILENT BUSINESS LOGIC BUG (MUTATING RECEIPT) ===
@@ -71,6 +72,7 @@ async def main():
             await client.get(f"/v1/withdrawals/{wd1_id}", headers={"X-User-ID": str(owner2)})
         ).json()
         print(f"2) Withdraw 200.00 EGP     -> GET Receipt #1 AGAIN         : {receipt_after['balance_after']} EGP  <-- CORRUPTED!")
+        assert receipt_before["balance_after"] != receipt_after["balance_after"]
         print(f"   (Receipt #1 mutated from {receipt_before['balance_after']} to {receipt_after['balance_after']} retroactively!)\n")
 
     await engine.dispose()

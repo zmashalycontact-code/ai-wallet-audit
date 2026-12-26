@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.config import settings
 from app.database import engine, get_db
 from app.exceptions import register_exception_handlers
-from app.schemas import ErrorResponse, WithdrawalCreateRequest, WithdrawalResponse
+from app.schemas import WithdrawalCreateRequest, WithdrawalResponse
 from app.services.withdrawal import create_withdrawal, get_withdrawal_by_id
 
 logging.basicConfig(level=logging.WARNING)
